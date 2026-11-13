@@ -1,0 +1,15 @@
+﻿@model ControleFinanceiro.Models.Categoria
+
+@{
+    ViewData["Title"] = "Detalhes da Categoria";
+}
+
+<h2>Detalhes da categoria</h2>
+
+<p><strong>Nome:</strong> @Model.Nome</p>
+<p><strong>Tipo:</strong> @Model.Tipo</p>
+
+<a asp-action="EditarCategoria" asp-route-id="@Model.Id"
+   class="btn btn-warning">Editar</a>
+
+<a asp-action="ListarCategorias" class="btn btn-secondary">Voltar</a>

@@ -1,0 +1,20 @@
+﻿@model ControleFinanceiro.Models.MovimentacaoFinanceira
+
+@{
+    ViewData["Title"] = "Excluir Movimentação";
+}
+
+<h2>Excluir movimentação</h2>
+
+<p>Tem certeza de que deseja excluir esta movimentação?</p>
+
+<p><strong>Descrição:</strong> @Model.Descricao</p>
+<p><strong>Valor:</strong> @Model.Valor.ToString("C")</p>
+<p><strong>Tipo:</strong> @Model.Tipo</p>
+
+<form asp-action="ConfirmarExclusaoMovimentacao"
+      asp-route-id="@Model.Id" method="post">
+
+    <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+    <a asp-action="ListarMovimentacoes" class="btn btn-secondary">Cancelar</a>
+</form>

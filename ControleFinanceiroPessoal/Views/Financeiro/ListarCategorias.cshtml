@@ -1,0 +1,53 @@
+﻿@model List<ControleFinanceiro.Models.Categoria>
+
+@{
+    ViewData["Title"] = "Categorias";
+}
+
+<h2>Categorias cadastradas</h2>
+
+<p>
+    <a asp-action="CriarCategoria" class="btn btn-primary">Cadastrar categoria</a>
+</p>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">@TempData["Sucesso"]</div>
+}
+
+@if (TempData["Erro"] != null)
+{
+    <div class="alert alert-danger">@TempData["Erro"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Tipo</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var categoria in Model)
+        {
+            <tr>
+                <td>@categoria.Nome</td>
+                <td>@categoria.Tipo</td>
+                <td>
+                    <a asp-action="DetalhesCategoria" asp-route-id="@categoria.Id"
+                       class="btn btn-info btn-sm">Detalhes</a>
+
+                    <a asp-action="EditarCategoria" asp-route-id="@categoria.Id"
+                       class="btn btn-warning btn-sm">Editar</a>
+
+                    <a asp-action="ExcluirCategoria" asp-route-id="@categoria.Id"
+                       class="btn btn-danger btn-sm">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="ListarContas" class="btn btn-secondary">Contas</a>
+<a asp-action="ListarMovimentacoes" class="btn btn-secondary">Movimentações</a>

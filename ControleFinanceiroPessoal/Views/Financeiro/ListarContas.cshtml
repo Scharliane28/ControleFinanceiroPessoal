@@ -1,0 +1,65 @@
+﻿@model List<ControleFinanceiro.Models.Conta>
+
+@{
+    ViewData["Title"] = "Contas";
+    var saldos = ViewBag.Saldos as Dictionary<int, decimal>;
+}
+
+<h2>Contas cadastradas</h2>
+
+<p>
+    <a asp-action="CriarConta" class="btn btn-primary">Cadastrar conta</a>
+</p>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">@TempData["Sucesso"]</div>
+}
+
+@if (TempData["Erro"] != null)
+{
+    <div class="alert alert-danger">@TempData["Erro"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Tipo</th>
+            <th>Saldo</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var conta in Model)
+        {
+            <tr>
+                <td>@conta.Nome</td>
+                <td>@conta.Tipo</td>
+                <td>
+                    @if (saldos != null && saldos.ContainsKey(conta.Id))
+                    {
+                        @saldos[conta.Id].ToString("C")
+                    }
+                    else
+                    {
+                        @:R$ 0,00
+                    }
+                </td>
+                <td>
+                    <a asp-action="DetalhesConta" asp-route-id="@conta.Id"
+                       class="btn btn-info btn-sm">Detalhes</a>
+
+                    <a asp-action="EditarConta" asp-route-id="@conta.Id"
+                       class="btn btn-warning btn-sm">Editar</a>
+
+                    <a asp-action="ExcluirConta" asp-route-id="@conta.Id"
+                       class="btn btn-danger btn-sm">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="ListarCategorias" class="btn btn-secondary">Categorias</a>
+<a asp-action="ListarMovimentacoes" class="btn btn-secondary">Movimentações</a>

@@ -1,0 +1,15 @@
+﻿@model ControleFinanceiro.Models.Conta
+
+@{
+    ViewData["Title"] = "Detalhes da Conta";
+}
+
+<h2>Detalhes da conta</h2>
+
+<p><strong>Nome:</strong> @Model.Nome</p>
+<p><strong>Tipo:</strong> @Model.Tipo</p>
+
+<a asp-action="EditarConta" asp-route-id="@Model.Id"
+   class="btn btn-warning">Editar</a>
+
+<a asp-action="ListarContas" class="btn btn-secondary">Voltar</a>

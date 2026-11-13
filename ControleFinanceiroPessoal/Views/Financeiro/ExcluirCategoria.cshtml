@@ -1,0 +1,17 @@
+﻿@model ControleFinanceiro.Models.Categoria
+
+@{
+    ViewData["Title"] = "Excluir Categoria";
+}
+
+<h2>Excluir categoria</h2>
+
+<p>Tem certeza de que deseja excluir esta categoria?</p>
+
+<p><strong>Nome:</strong> @Model.Nome</p>
+<p><strong>Tipo:</strong> @Model.Tipo</p>
+
+<form asp-action="ConfirmarExclusaoCategoria" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+    <a asp-action="ListarCategorias" class="btn btn-secondary">Cancelar</a>
+</form>

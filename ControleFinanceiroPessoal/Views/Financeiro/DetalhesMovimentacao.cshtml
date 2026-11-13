@@ -1,0 +1,19 @@
+﻿@model ControleFinanceiro.Models.MovimentacaoFinanceira
+
+@{
+    ViewData["Title"] = "Detalhes da Movimentação";
+}
+
+<h2>Detalhes da movimentação</h2>
+
+<p><strong>Descrição:</strong> @Model.Descricao</p>
+<p><strong>Valor:</strong> @Model.Valor.ToString("C")</p>
+<p><strong>Tipo:</strong> @Model.Tipo</p>
+<p><strong>Data:</strong> @Model.Data.ToString("dd/MM/yyyy")</p>
+<p><strong>Conta:</strong> @Model.Conta?.Nome</p>
+<p><strong>Categoria:</strong> @Model.Categoria?.Nome</p>
+
+<a asp-action="EditarMovimentacao" asp-route-id="@Model.Id"
+   class="btn btn-warning">Editar</a>
+
+<a asp-action="ListarMovimentacoes" class="btn btn-secondary">Voltar</a>
