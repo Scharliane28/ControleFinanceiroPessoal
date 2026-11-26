@@ -15,6 +15,49 @@ namespace ControleFinanceiro.Controllers
         // CONTAS
         // =========================
 
+        // =========================
+        // PAINEL FINANCEIRO
+        // =========================
+
+        [HttpGet]
+        public async Task<IActionResult> Painel()
+        {
+            var contas = await contaService.ListarTodas();
+
+            var categorias = await categoriaService.ListarTodas();
+
+            var movimentacoes = await movimentacaoService.ListarTodas();
+
+            decimal saldoTotal = 0;
+
+            foreach (var conta in contas)
+            {
+                saldoTotal += await contaService.CalcularSaldo(conta.Id);
+            }
+
+            decimal totalReceitas = movimentacoes
+                .Where(m => m.Tipo == "Receita")
+                .Sum(m => m.Valor);
+
+            decimal totalDespesas = movimentacoes
+                .Where(m => m.Tipo == "Despesa")
+                .Sum(m => m.Valor);
+
+            ViewBag.SaldoTotal = saldoTotal;
+            ViewBag.TotalReceitas = totalReceitas;
+            ViewBag.TotalDespesas = totalDespesas;
+            ViewBag.TotalContas = contas.Count;
+            ViewBag.TotalCategorias = categorias.Count;
+
+            var movimentacoesRecentes = movimentacoes
+                .OrderByDescending(m => m.Data)
+                .Take(5)
+                .ToList();
+
+            return View(movimentacoesRecentes);
+        }
+
+
         [HttpGet]
         public async Task<ActionResult> ListarContas()
         {

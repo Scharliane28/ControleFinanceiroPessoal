@@ -4,50 +4,116 @@
     ViewData["Title"] = "Categorias";
 }
 
-<h2>Categorias cadastradas</h2>
+<div class="pagina-financeira">
 
-<p>
-    <a asp-action="CriarCategoria" class="btn btn-primary">Cadastrar categoria</a>
-</p>
+    <div class="cabecalho-pagina">
+        <div>
+            <span class="subtitulo-pagina">ORGANIZAÇÃO FINANCEIRA</span>
+            <h2>Minhas categorias</h2>
+            <p class="descricao-pagina">
+                Organize suas receitas e despesas por categoria.
+            </p>
+        </div>
 
-@if (TempData["Sucesso"] != null)
-{
-    <div class="alert alert-success">@TempData["Sucesso"]</div>
-}
+        <a asp-action="CriarCategoria" class="btn btn-cadastrar">
+            Cadastrar categoria
+        </a>
+    </div>
 
-@if (TempData["Erro"] != null)
-{
-    <div class="alert alert-danger">@TempData["Erro"]</div>
-}
+    @if (TempData["Sucesso"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Sucesso"]
+        </div>
+    }
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Nome</th>
-            <th>Tipo</th>
-            <th>Ações</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var categoria in Model)
+    @if (TempData["Erro"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Erro"]
+        </div>
+    }
+
+    <div class="cartao-contas">
+
+        <div class="topo-cartao">
+            <div>
+                <h4>Categorias cadastradas</h4>
+                <p>Consulte e gerencie suas categorias financeiras.</p>
+            </div>
+
+            <span class="contador-contas">
+                @Model.Count categoria(s)
+            </span>
+        </div>
+
+        @if (Model.Any())
         {
-            <tr>
-                <td>@categoria.Nome</td>
-                <td>@categoria.Tipo</td>
-                <td>
-                    <a asp-action="DetalhesCategoria" asp-route-id="@categoria.Id"
-                       class="btn btn-info btn-sm">Detalhes</a>
+            <div class="table-responsive">
+                <table class="table tabela-contas align-middle">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Tipo</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
 
-                    <a asp-action="EditarCategoria" asp-route-id="@categoria.Id"
-                       class="btn btn-warning btn-sm">Editar</a>
+                    <tbody>
+                        @foreach (var categoria in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@categoria.Nome</strong>
+                                </td>
 
-                    <a asp-action="ExcluirCategoria" asp-route-id="@categoria.Id"
-                       class="btn btn-danger btn-sm">Excluir</a>
-                </td>
-            </tr>
+                                <td>
+                                    <span class="tipo-conta">
+                                        @categoria.Tipo
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="acoes-conta">
+
+                                        <a asp-action="DetalhesCategoria"
+                                           asp-route-id="@categoria.Id"
+                                           class="btn btn-detalhes">
+                                            Detalhes
+                                        </a>
+
+                                        <a asp-action="EditarCategoria"
+                                           asp-route-id="@categoria.Id"
+                                           class="btn btn-editar">
+                                            Editar
+                                        </a>
+
+                                        <a asp-action="ExcluirCategoria"
+                                           asp-route-id="@categoria.Id"
+                                           class="btn btn-excluir">
+                                            Excluir
+                                        </a>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
         }
-    </tbody>
-</table>
+        else
+        {
+            <div class="mensagem-vazia">
+                <h5>Nenhuma categoria cadastrada</h5>
+                <p>Cadastre sua primeira categoria para organizar suas movimentações.</p>
 
-<a asp-action="ListarContas" class="btn btn-secondary">Contas</a>
-<a asp-action="ListarMovimentacoes" class="btn btn-secondary">Movimentações</a>
+                <a asp-action="CriarCategoria" class="btn btn-cadastrar">
+                    Cadastrar primeira categoria
+                </a>
+            </div>
+        }
+
+    </div>
+
+</div>

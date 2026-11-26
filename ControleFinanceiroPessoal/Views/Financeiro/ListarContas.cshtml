@@ -2,64 +2,157 @@
 
 @{
     ViewData["Title"] = "Contas";
+
     var saldos = ViewBag.Saldos as Dictionary<int, decimal>;
 }
 
-<h2>Contas cadastradas</h2>
+<div class="pagina-financeira">
 
-<p>
-    <a asp-action="CriarConta" class="btn btn-primary">Cadastrar conta</a>
-</p>
+    <div class="cabecalho-pagina">
 
-@if (TempData["Sucesso"] != null)
-{
-    <div class="alert alert-success">@TempData["Sucesso"]</div>
-}
+        <div>
+            <span class="subtitulo-pagina">VISÃO GERAL</span>
 
-@if (TempData["Erro"] != null)
-{
-    <div class="alert alert-danger">@TempData["Erro"]</div>
-}
+            <h2>Minhas contas</h2>
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Nome</th>
-            <th>Tipo</th>
-            <th>Saldo</th>
-            <th>Ações</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var conta in Model)
+            <p class="descricao-pagina">
+                Acompanhe suas contas e consulte seus saldos.
+            </p>
+        </div>
+
+        <a asp-action="CriarConta" class="btn btn-cadastrar">
+            Cadastrar conta
+        </a>
+
+    </div>
+
+    @if (TempData["Sucesso"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Sucesso"]
+        </div>
+    }
+
+    @if (TempData["Erro"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Erro"]
+        </div>
+    }
+
+    <div class="cartao-contas">
+
+        <div class="topo-cartao">
+
+            <div>
+                <h4>Contas cadastradas</h4>
+
+                <p>
+                    Consulte e gerencie suas contas financeiras.
+                </p>
+            </div>
+
+            <span class="contador-contas">
+                @Model.Count conta(s)
+            </span>
+
+        </div>
+
+        @if (Model.Any())
         {
-            <tr>
-                <td>@conta.Nome</td>
-                <td>@conta.Tipo</td>
-                <td>
-                    @if (saldos != null && saldos.ContainsKey(conta.Id))
-                    {
-                        @saldos[conta.Id].ToString("C")
-                    }
-                    else
-                    {
-                        @:R$ 0,00
-                    }
-                </td>
-                <td>
-                    <a asp-action="DetalhesConta" asp-route-id="@conta.Id"
-                       class="btn btn-info btn-sm">Detalhes</a>
+            <div class="table-responsive">
 
-                    <a asp-action="EditarConta" asp-route-id="@conta.Id"
-                       class="btn btn-warning btn-sm">Editar</a>
+                <table class="table tabela-contas align-middle">
 
-                    <a asp-action="ExcluirConta" asp-route-id="@conta.Id"
-                       class="btn btn-danger btn-sm">Excluir</a>
-                </td>
-            </tr>
+                    <thead>
+                        <tr>
+                            <th>Nome da conta</th>
+                            <th>Tipo</th>
+                            <th>Saldo disponível</th>
+                            <th class="coluna-acoes">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var conta in Model)
+                        {
+                            decimal saldo = 0;
+
+                            if (saldos != null &&
+                                saldos.ContainsKey(conta.Id))
+                            {
+                                saldo = saldos[conta.Id];
+                            }
+
+                            <tr>
+
+                                <td>
+                                    <strong>@conta.Nome</strong>
+                                </td>
+
+                                <td>
+                                    <span class="tipo-conta">
+                                        @conta.Tipo
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="valor-saldo @(saldo >= 0 ? "saldo-positivo" : "saldo-negativo")">
+                                        @saldo.ToString("C")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="acoes-conta">
+
+                                        <a asp-action="DetalhesConta"
+                                           asp-route-id="@conta.Id"
+                                           class="btn btn-detalhes">
+                                            Detalhes
+                                        </a>
+
+                                        <a asp-action="EditarConta"
+                                           asp-route-id="@conta.Id"
+                                           class="btn btn-editar">
+                                            Editar
+                                        </a>
+
+                                        <a asp-action="ExcluirConta"
+                                           asp-route-id="@conta.Id"
+                                           class="btn btn-excluir">
+                                            Excluir
+                                        </a>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
         }
-    </tbody>
-</table>
+        else
+        {
+            <div class="mensagem-vazia">
 
-<a asp-action="ListarCategorias" class="btn btn-secondary">Categorias</a>
-<a asp-action="ListarMovimentacoes" class="btn btn-secondary">Movimentações</a>
+                <h5>Nenhuma conta cadastrada</h5>
+
+                <p>
+                    Cadastre sua primeira conta para começar a controlar suas finanças.
+                </p>
+
+                <a asp-action="CriarConta" class="btn btn-cadastrar">
+                    Cadastrar primeira conta
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</div>

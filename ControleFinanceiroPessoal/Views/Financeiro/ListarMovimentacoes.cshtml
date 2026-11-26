@@ -4,82 +4,137 @@
     ViewData["Title"] = "Movimentações";
 }
 
-<h1 class="mb-4">Movimentações financeiras</h1>
+<div class="pagina-financeira">
 
-<div class="mb-4">
-    <a asp-action="CriarMovimentacao"
-       class="btn btn-primary btn-lg">
-        Cadastrar movimentação
-    </a>
-</div>
+    <div class="cabecalho-pagina">
+        <div>
+            <span class="subtitulo-pagina">CONTROLE FINANCEIRO</span>
+            <h2>Movimentações</h2>
+            <p class="descricao-pagina">
+                Acompanhe todas as suas receitas e despesas.
+            </p>
+        </div>
 
-@if (TempData["Erro"] != null)
-{
-    <div class="alert alert-danger">
-        @TempData["Erro"]
+        <a asp-action="CriarMovimentacao"
+           class="btn btn-cadastrar">
+            Cadastrar movimentação
+        </a>
     </div>
-}
 
-<div class="table-responsive">
-    <table class="table table-striped table-hover">
-        <thead class="table-primary">
-            <tr>
-                <th>Descrição</th>
-                <th>Valor</th>
-                <th>Tipo</th>
-                <th>Data</th>
-                <th>Conta</th>
-                <th>Categoria</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
+    @if (TempData["Erro"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Erro"]
+        </div>
+    }
 
-        <tbody>
-            @if (Model != null && Model.Any())
-            {
-                @foreach (var item in Model)
-                {
-                    <tr>
-                        <td>@item.Descricao</td>
-                        <td>@item.Valor.ToString("C2")</td>
-                        <td>@item.Tipo</td>
-                        <td>@item.Data.ToString("dd/MM/yyyy")</td>
-                        <td>@item.ContaId</td>
-                        <td>@item.CategoriaId</td>
-                        <td>
-                            <a asp-action="DetalhesMovimentacao"
-                               asp-route-id="@item.Id"
-                               class="btn btn-info btn-sm">
-                                Detalhes
-                            </a>
+    <div class="cartao-contas">
 
-                            <a asp-action="EditarMovimentacao"
-                               asp-route-id="@item.Id"
-                               class="btn btn-warning btn-sm">
-                                Editar
-                            </a>
+        <div class="topo-cartao">
+            <div>
+                <h4>Movimentações registradas</h4>
+                <p>Consulte os lançamentos financeiros cadastrados.</p>
+            </div>
 
-                            <a asp-action="ExcluirMovimentacao"
-                               asp-route-id="@item.Id"
-                               class="btn btn-danger btn-sm">
-                                Excluir
-                            </a>
-                        </td>
-                    </tr>
-                }
-            }
-            else
-            {
-                <tr>
-                    <td colspan="7" class="text-center">
-                        Nenhuma movimentação cadastrada.
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+            <span class="contador-contas">
+                @(Model?.Count() ?? 0) movimentação(ões)
+            </span>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+
+                <table class="table tabela-contas align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Valor</th>
+                            <th>Tipo</th>
+                            <th>Data</th>
+                            <th>Conta</th>
+                            <th>Categoria</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@item.Descricao</strong>
+                                </td>
+
+                                <td>
+                                    <span class="valor-saldo">
+                                        @item.Valor.ToString("C2")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="tipo-conta">
+                                        @item.Tipo
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @item.Data.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    @item.ContaId
+                                </td>
+
+                                <td>
+                                    @item.CategoriaId
+                                </td>
+
+                                <td>
+                                    <div class="acoes-conta">
+
+                                        <a asp-action="DetalhesMovimentacao"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-detalhes">
+                                            Detalhes
+                                        </a>
+
+                                        <a asp-action="EditarMovimentacao"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-editar">
+                                            Editar
+                                        </a>
+
+                                        <a asp-action="ExcluirMovimentacao"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-excluir">
+                                            Excluir
+                                        </a>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="mensagem-vazia">
+                <h5>Nenhuma movimentação cadastrada</h5>
+                <p>Cadastre sua primeira receita ou despesa para começar.</p>
+
+                <a asp-action="CriarMovimentacao"
+                   class="btn btn-cadastrar">
+                    Cadastrar movimentação
+                </a>
+            </div>
+        }
+
+    </div>
+
 </div>
-
-<a asp-action="ListarContas" class="btn btn-secondary">
-    Voltar para contas
-</a>

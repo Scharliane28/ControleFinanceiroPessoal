@@ -13,54 +13,198 @@
     <link rel="stylesheet" href="~/ControleFinanceiroPessoal.styles.css" asp-append-version="true" />
 
     <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            html, body {
+                min-height: 100%;
+                margin: 0;
+            }
+
             body {
                 background-color: #f3f6fb;
                 color: #263449;
                 font-family: Arial, Helvetica, sans-serif;
+            }
+
+            .layout-principal {
+                display: flex;
                 min-height: 100vh;
+            }
+
+            .menu-lateral {
+                width: 265px;
+                min-width: 265px;
+                min-height: 100vh;
+                background: linear-gradient(180deg, #142d50, #0d203b);
+                color: white;
+                padding: 30px 18px;
+                display: flex;
+                flex-direction: column;
+                box-shadow: 4px 0 18px rgba(0, 0, 0, 0.08);
+            }
+
+            .marca-sistema {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 0 12px 35px;
+                text-decoration: none;
+                color: white;
+            }
+
+            .marca-icone {
+                width: 45px;
+                height: 45px;
+                background: white;
+                color: #142d50;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 22px;
+                font-weight: bold;
+            }
+
+            .marca-texto {
+                font-size: 21px;
+                font-weight: bold;
+                letter-spacing: -0.5px;
+            }
+
+            .marca-descricao {
+                display: block;
+                color: #aebed3;
+                font-size: 11px;
+                margin-top: 3px;
+                letter-spacing: 1px;
+            }
+
+            .menu-titulo {
+                color: #8fa5c2;
+                font-size: 11px;
+                font-weight: bold;
+                letter-spacing: 1.5px;
+                padding: 0 13px;
+                margin-bottom: 14px;
+            }
+
+            .menu-navegacao {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .menu-link {
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                padding: 14px 15px;
+                border-radius: 10px;
+                color: #d7e1ee;
+                text-decoration: none;
+                font-size: 15px;
+                font-weight: 600;
+                transition: all 0.25s ease;
+            }
+
+                .menu-link:hover {
+                    background-color: rgba(255, 255, 255, 0.10);
+                    color: white;
+                    transform: translateX(3px);
+                }
+
+                .menu-link.ativo {
+                    background: white;
+                    color: #142d50;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+                }
+
+            .menu-icone {
+                width: 23px;
+                text-align: center;
+                font-size: 19px;
+            }
+
+            .menu-inferior {
+                margin-top: auto;
+                padding: 25px 12px 5px;
+                border-top: 1px solid rgba(255, 255, 255, 0.13);
+                color: #aebed3;
+                font-size: 12px;
+                line-height: 1.6;
+            }
+
+                .menu-inferior strong {
+                    display: block;
+                    color: white;
+                    font-size: 13px;
+                    margin-bottom: 3px;
+                }
+
+            .area-conteudo {
+                flex: 1;
+                min-width: 0;
                 display: flex;
                 flex-direction: column;
             }
 
-            /* CABEÇALHO */
-            .custom-navbar {
-                background: linear-gradient(135deg, #142d50, #203f69);
-                min-height: 85px;
-                padding: 15px 30px;
-                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+            .barra-superior {
+                min-height: 82px;
+                background-color: white;
+                border-bottom: 1px solid #e8edf4;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 18px 38px;
             }
 
-            .custom-brand {
-                color: white !important;
-                font-size: 26px;
-                font-weight: bold;
-            }
+                .barra-superior h2 {
+                    color: #142d50;
+                    font-size: 20px;
+                    font-weight: bold;
+                    margin: 0;
+                }
 
-            .custom-nav-link {
-                color: white !important;
-                font-size: 17px;
+                .barra-superior p {
+                    color: #8290a3;
+                    font-size: 13px;
+                    margin: 5px 0 0;
+                }
+
+            .usuario-identificacao {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: #263449;
+                font-size: 14px;
                 font-weight: 600;
-                padding: 12px 18px !important;
-                border-radius: 8px;
-                transition: background-color 0.3s ease;
             }
 
-            .custom-nav-link:hover {
-                background-color: rgba(255, 255, 255, 0.15);
+            .usuario-icone {
+                width: 39px;
+                height: 39px;
+                border-radius: 50%;
+                background: #e9f0fa;
+                color: #203f69;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 18px;
             }
 
-            /* CONTEÚDO */
-            .main-wrapper {
+            .conteudo-principal {
                 flex: 1;
-                padding-top: 35px;
-                padding-bottom: 45px;
+                padding: 35px 38px;
+                width: 100%;
+                min-width: 0;
             }
 
             main {
                 min-height: 65vh;
             }
 
-            /* BOTÃO VOLTAR */
             .btn-voltar {
                 display: inline-block;
                 background-color: #203f69;
@@ -76,137 +220,223 @@
                 transition: all 0.3s ease;
             }
 
-            .btn-voltar:hover {
-                background-color: #2864a5;
-                color: white;
-                transform: translateY(-2px);
-                box-shadow: 0 5px 12px rgba(20, 45, 80, 0.22);
-            }
+                .btn-voltar:hover {
+                    background-color: #2864a5;
+                    color: white;
+                    transform: translateY(-2px);
+                }
 
-            /* BOTÕES */
             .btn {
                 border-radius: 7px;
                 font-weight: 600;
             }
 
-            /* CAMPOS */
             .form-control,
             .form-select {
                 border-radius: 7px;
                 padding: 10px;
             }
 
-            /* TABELAS */
             .table {
                 background-color: white;
                 border-radius: 8px;
                 overflow: hidden;
             }
 
-            /* RODAPÉ */
-            .custom-footer {
-                background-color: #142d50;
-                color: white;
-                padding: 22px 15px;
-                text-align: center;
-                margin-top: auto;
+            .rodape-sistema {
+                padding: 20px 38px;
+                background: white;
+                border-top: 1px solid #e8edf4;
+                color: #8290a3;
+                font-size: 13px;
             }
 
-            .custom-footer span {
-                font-size: 14px;
+            @@media (max-width: 850px) {
+                .menu-lateral {
+                    width: 220px;
+                    min-width: 220px;
+                    padding: 25px 12px;
+                }
+
+                .conteudo-principal {
+                    padding: 25px 20px;
+                }
+
+                .barra-superior {
+                    padding: 18px 20px;
+                }
+            }
+
+            @@media (max-width: 650px) {
+                .layout-principal {
+                    flex-direction: column;
+                }
+
+                .menu-lateral {
+                    width: 100%;
+                    min-width: 100%;
+                    min-height: auto;
+                    padding: 18px;
+                }
+
+                .marca-sistema {
+                    padding: 0 5px 20px;
+                }
+
+                .menu-navegacao {
+                    flex-direction: row;
+                    flex-wrap: wrap;
+                }
+
+                .menu-titulo {
+                    margin-bottom: 10px;
+                }
+
+                .menu-link {
+                    padding: 11px;
+                    font-size: 13px;
+                    gap: 7px;
+                }
+
+                .menu-inferior {
+                    display: none;
+                }
+
+                .barra-superior {
+                    min-height: 70px;
+                }
+
+                .usuario-identificacao {
+                    display: none;
+                }
+
+                .conteudo-principal {
+                    padding: 22px 15px;
+                }
+
+                .rodape-sistema {
+                    padding: 18px 15px;
+                    text-align: center;
+                }
             }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <nav class="navbar navbar-expand-sm custom-navbar">
-            <div class="container-fluid">
+    @{
+        var acaoAtual = ViewContext.RouteData.Values["action"]?.ToString();
 
-                <a class="navbar-brand custom-brand"
+        bool painelAtivo = acaoAtual == "Painel";
+        bool contasAtivo = acaoAtual?.Contains("Conta") == true;
+        bool categoriasAtivo = acaoAtual?.Contains("Categoria") == true;
+        bool movimentacoesAtivo = acaoAtual?.Contains("Movimentacao") == true;
+
+        bool mostrarBotaoVoltar = acaoAtual != "ListarContas";
+    }
+
+    <div class="layout-principal">
+
+        <aside class="menu-lateral">
+
+            <a class="marca-sistema"
+               asp-controller="Financeiro"
+               asp-action="Painel">
+
+                <div class="marca-icone">R$</div>
+
+                <div>
+                    <span class="marca-texto">Meu Financeiro</span>
+                    <span class="marca-descricao">GESTÃO PESSOAL</span>
+                </div>
+
+            </a>
+
+            <div class="menu-titulo">MENU PRINCIPAL</div>
+
+            <nav class="menu-navegacao">
+
+                <a class="menu-link @(painelAtivo ? "ativo" : "")"
                    asp-controller="Financeiro"
-                   asp-action="ListarContas">
-                    Meu Financeiro
+                   asp-action="Painel">
+                    <span class="menu-icone">⌂</span>
+                    Painel
                 </a>
 
-                <button class="navbar-toggler navbar-dark border-light"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#menuPrincipal"
-                        aria-controls="menuPrincipal"
-                        aria-expanded="false"
-                        aria-label="Abrir navegação">
+                <a class="menu-link @(contasAtivo ? "ativo" : "")"
+                   asp-controller="Financeiro"
+                   asp-action="ListarContas">
+                    <span class="menu-icone">▣</span>
+                    Contas
+                </a>
 
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+                <a class="menu-link @(categoriasAtivo ? "ativo" : "")"
+                   asp-controller="Financeiro"
+                   asp-action="ListarCategorias">
+                    <span class="menu-icone">▤</span>
+                    Categorias
+                </a>
 
-                <div class="navbar-collapse collapse"
-                     id="menuPrincipal">
+                <a class="menu-link @(movimentacoesAtivo ? "ativo" : "")"
+                   asp-controller="Financeiro"
+                   asp-action="ListarMovimentacoes">
+                    <span class="menu-icone">↕</span>
+                    Movimentações
+                </a>
 
-                    <ul class="navbar-nav ms-auto">
+            </nav>
 
-                        <li class="nav-item">
-                            <a class="nav-link custom-nav-link"
-                               asp-controller="Financeiro"
-                               asp-action="ListarContas">
-                                Contas
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link custom-nav-link"
-                               asp-controller="Financeiro"
-                               asp-action="ListarCategorias">
-                                Categorias
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link custom-nav-link"
-                               asp-controller="Financeiro"
-                               asp-action="ListarMovimentacoes">
-                                Movimentações
-                            </a>
-                        </li>
-
-                    </ul>
-                </div>
+            <div class="menu-inferior">
+                <strong>Meu Financeiro</strong>
+                Controle Financeiro Pessoal
+                <br />
+                Organização e planejamento.
             </div>
-        </nav>
-    </header>
 
-    <div class="container main-wrapper">
+        </aside>
 
-        <main role="main" class="pb-3">
+        <div class="area-conteudo">
 
-            @{
-                var acaoAtual = ViewContext.RouteData.Values["action"]?.ToString();
+            <header class="barra-superior">
 
-                bool mostrarBotaoVoltar = acaoAtual != "ListarContas";
-            }
+                <div>
+                    <h2>@ViewData["Title"]</h2>
+                    <p>Gerencie suas finanças de forma simples e organizada.</p>
+                </div>
 
-            @if (mostrarBotaoVoltar)
-            {
-                <button type="button"
-                        class="btn-voltar"
-                        onclick="voltarPagina()">
-                    Voltar
-                </button>
-            }
+                <div class="usuario-identificacao">
+                    <div class="usuario-icone">♙</div>
+                    <span>Minha conta</span>
+                </div>
 
-            @RenderBody()
+            </header>
 
-        </main>
-    </div>
+            <div class="conteudo-principal">
 
-    <footer class="custom-footer">
-        <div class="container">
-            <span>
+                <main role="main">
+
+                    @if (mostrarBotaoVoltar)
+                    {
+                        <button type="button"
+                                class="btn-voltar"
+                                onclick="voltarPagina()">
+                            Voltar
+                        </button>
+                    }
+
+                    @RenderBody()
+
+                </main>
+
+            </div>
+
+            <footer class="rodape-sistema">
                 &copy; 2026 - Meu Financeiro - Controle Financeiro Pessoal
-            </span>
+            </footer>
+
         </div>
-    </footer>
+
+    </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

@@ -1,22 +1,647 @@
+
+/* ===== CONFIGURAÇÕES GERAIS ===== */
+
+* {
+    box-sizing: border-box;
+}
+
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    overflow-x: hidden;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+/* ===== TELA DE CONTAS ===== */
+
+.pagina-financeira {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 10px 0 35px;
+}
+
+.cabecalho-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+    width: 100%;
+    min-width: 0;
+}
+
+    .cabecalho-pagina > div {
+        flex: 1 1 300px;
+        min-width: 0;
+    }
+
+.subtitulo-pagina {
+    color: #3975b9;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.cabecalho-pagina h2 {
+    color: #18365c;
+    font-size: 34px;
+    font-weight: 700;
+    margin: 7px 0;
+}
+
+.descricao-pagina {
+    color: #718096;
+    font-size: 16px;
+    margin: 0;
+}
+
+.btn-cadastrar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #1d65b5;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 22px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s;
+    max-width: 100%;
+}
+
+    .btn-cadastrar:hover {
+        background: #154b8b;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+.cartao-contas {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 4px 18px rgba(25, 50, 80, 0.07);
+    border: 1px solid #e8edf4;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.topo-cartao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+    .topo-cartao > div {
+        min-width: 0;
+    }
+
+    .topo-cartao h4 {
+        color: #18365c;
+        font-size: 21px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .topo-cartao p {
+        color: #8492a6;
+        margin: 0;
+        font-size: 15px;
+    }
+
+.contador-contas {
+    background: #eaf2fc;
+    color: #245b96;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+.tabela-contas {
+    width: 100%;
+    margin-bottom: 0;
+    color: #34445a;
+}
+
+    .tabela-contas thead th {
+        background: #f3f6fa;
+        color: #52647a;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 17px 15px;
+        border-bottom: 1px solid #e1e8f0;
+        white-space: nowrap;
+    }
+
+    .tabela-contas tbody td {
+        padding: 18px 15px;
+        font-size: 16px;
+        border-bottom: 1px solid #edf0f4;
+        vertical-align: middle;
+    }
+
+    .tabela-contas tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .tabela-contas tbody tr:hover {
+        background: #f8faff;
+    }
+
+.tipo-conta {
+    display: inline-block;
+    background: #edf3fa;
+    color: #365b83;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.valor-saldo {
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.saldo-positivo {
+    color: #16834a;
+}
+
+.saldo-negativo {
+    color: #d33d4b;
+}
+
+.coluna-acoes {
+    min-width: 220px;
+}
+
+.acoes-conta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+    .acoes-conta .btn {
+        border-radius: 7px;
+        padding: 7px 11px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+.btn-detalhes {
+    background: #e5f3fc;
+    color: #1672a8;
+}
+
+    .btn-detalhes:hover {
+        background: #cce9f8;
+        color: #105b89;
+    }
+
+.btn-editar {
+    background: #fff2d6;
+    color: #956400;
+}
+
+    .btn-editar:hover {
+        background: #ffe5ad;
+        color: #795000;
+    }
+
+.btn-excluir {
+    background: #fde8e9;
+    color: #c12e3b;
+}
+
+    .btn-excluir:hover {
+        background: #f8d0d3;
+        color: #a51e2b;
+    }
+
+.mensagem-vazia {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+    .mensagem-vazia h5 {
+        color: #18365c;
+        font-size: 21px;
+        font-weight: 700;
+    }
+
+    .mensagem-vazia p {
+        color: #718096;
+        font-size: 16px;
+        margin: 10px 0 22px;
+    }
+
+/* ===== PAINEL FINANCEIRO ===== */
+
+.painel-financeiro {
+    padding: 15px 0 40px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.painel-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.painel-subtitulo {
+    color: #3979bd;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.painel-cabecalho h1 {
+    color: #18365c;
+    font-size: 36px;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+.painel-cabecalho p {
+    color: #718096;
+    font-size: 16px;
+    margin: 0;
+}
+
+.botao-nova-movimentacao {
+    display: inline-block;
+    background: #1d65b5;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+    .botao-nova-movimentacao:hover {
+        background: #154b8b;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+/* ===== CARTÕES DE RESUMO ===== */
+
+.resumo-financeiro {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.resumo-card {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    min-height: 190px;
+    min-width: 0;
+    box-shadow: 0 4px 18px rgba(25, 50, 80, 0.07);
+    border: 1px solid #e8edf4;
+    border-top: 4px solid #2867a8;
+}
+
+.card-saldo {
+    border-top-color: #2867a8;
+}
+
+.card-receitas {
+    border-top-color: #1a9b65;
+}
+
+.card-despesas {
+    border-top-color: #dc4855;
+}
+
+.card-contas {
+    border-top-color: #8b6ac8;
+}
+
+.resumo-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #edf3fa;
+    color: #245b96;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.card-receitas .resumo-icone {
+    background: #e5f6ed;
+    color: #16834a;
+}
+
+.card-despesas .resumo-icone {
+    background: #fdebed;
+    color: #cf3545;
+}
+
+.card-contas .resumo-icone {
+    background: #f0eafa;
+    color: #7651ae;
+}
+
+.resumo-legenda {
+    color: #718096;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.resumo-valor {
+    color: #18365c;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.card-receitas .resumo-valor {
+    color: #16834a;
+}
+
+.card-despesas .resumo-valor {
+    color: #cf3545;
+}
+
+.resumo-descricao {
+    color: #8794a7;
+    font-size: 13px;
+}
+
+/* ===== LISTAGEM DE MOVIMENTAÇÕES ===== */
+
+.painel-listagem {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #e8edf4;
+    box-shadow: 0 4px 18px rgba(25, 50, 80, 0.07);
+    margin-bottom: 25px;
+    width: 100%;
+    min-width: 0;
+}
+
+.listagem-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+    .listagem-cabecalho h2 {
+        color: #18365c;
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 6px;
+    }
+
+    .listagem-cabecalho p {
+        color: #8794a7;
+        margin: 0;
+    }
+
+.link-ver-todas {
+    color: #2168b1;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+    .link-ver-todas:hover {
+        color: #154b8b;
+        text-decoration: underline;
+    }
+
+.tabela-painel {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+    .tabela-painel thead th {
+        background: #f3f6fa;
+        color: #52647a;
+        font-size: 13px;
+        text-transform: uppercase;
+        padding: 16px;
+        white-space: nowrap;
+    }
+
+    .tabela-painel tbody td {
+        padding: 17px 16px;
+        color: #34445a;
+        font-size: 15px;
+    }
+
+.etiqueta-receita,
+.etiqueta-despesa {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.etiqueta-receita {
+    background: #e5f6ed;
+    color: #16834a;
+}
+
+.etiqueta-despesa {
+    background: #fdebed;
+    color: #cf3545;
+}
+
+.texto-receita {
+    color: #16834a;
+}
+
+.texto-despesa {
+    color: #cf3545;
+}
+
+.botao-detalhes-painel {
+    color: #2168b1;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+    .botao-detalhes-painel:hover {
+        text-decoration: underline;
+    }
+
+.painel-vazio {
+    text-align: center;
+    padding: 40px 15px;
+}
+
+    .painel-vazio h3 {
+        color: #18365c;
+        font-size: 21px;
+    }
+
+    .painel-vazio p {
+        color: #718096;
+        margin: 12px 0 22px;
+    }
+
+/* ===== ATALHOS ===== */
+
+.atalhos-painel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.atalho-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e8edf4;
+    border-left: 4px solid #2867a8;
+    text-decoration: none;
+    box-shadow: 0 3px 12px rgba(25, 50, 80, 0.05);
+    transition: 0.2s;
+}
+
+    .atalho-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 18px rgba(25, 50, 80, 0.10);
+    }
+
+    .atalho-card strong {
+        color: #18365c;
+        font-size: 17px;
+    }
+
+    .atalho-card span {
+        color: #718096;
+        font-size: 14px;
+    }
+
+/* ===== RESPONSIVIDADE ===== */
+
+@media (max-width: 1000px) {
+    .resumo-financeiro {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .cabecalho-pagina {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+        .cabecalho-pagina h2 {
+            font-size: 28px;
+        }
+
+    .cartao-contas {
+        padding: 15px;
+    }
+
+    .topo-cartao {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tabela-contas tbody td {
+        padding: 13px 10px;
+    }
+
+    .painel-cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+        .painel-cabecalho h1 {
+            font-size: 29px;
+        }
+
+    .painel-listagem {
+        padding: 15px;
+    }
+
+    .listagem-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .resumo-financeiro {
+        grid-template-columns: 1fr;
+    }
+
+    .atalhos-painel {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho-pagina h2 {
+        font-size: 26px;
+    }
+
+    .btn-cadastrar {
+        width: 100%;
+    }
 }

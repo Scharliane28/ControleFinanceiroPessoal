@@ -1,0 +1,181 @@
+﻿@model List<ControleFinanceiro.Models.MovimentacaoFinanceira>
+
+@{
+    ViewData["Title"] = "Painel Financeiro";
+
+    decimal saldoTotal = ViewBag.SaldoTotal;
+    decimal totalReceitas = ViewBag.TotalReceitas;
+    decimal totalDespesas = ViewBag.TotalDespesas;
+
+    int totalContas = ViewBag.TotalContas;
+    int totalCategorias = ViewBag.TotalCategorias;
+}
+
+<div class="painel-financeiro">
+
+    <div class="painel-cabecalho">
+        <div>
+            <span class="painel-subtitulo">CONTROLE FINANCEIRO PESSOAL</span>
+            <h1>Visão geral</h1>
+            <p>Bem-vindo ao seu espaço de organização financeira.</p>
+        </div>
+
+        <a asp-controller="Financeiro"
+           asp-action="CriarMovimentacao"
+           class="botao-nova-movimentacao">
+            + Nova movimentação
+        </a>
+    </div>
+
+    <div class="resumo-financeiro">
+
+        <div class="resumo-card card-saldo">
+            <div class="resumo-icone">R$</div>
+            <div class="resumo-legenda">Saldo total</div>
+            <div class="resumo-valor">@saldoTotal.ToString("C")</div>
+            <div class="resumo-descricao">Somatório das suas contas</div>
+        </div>
+
+        <div class="resumo-card card-receitas">
+            <div class="resumo-icone">↗</div>
+            <div class="resumo-legenda">Receitas</div>
+            <div class="resumo-valor">@totalReceitas.ToString("C")</div>
+            <div class="resumo-descricao">Total de entradas registradas</div>
+        </div>
+
+        <div class="resumo-card card-despesas">
+            <div class="resumo-icone">↘</div>
+            <div class="resumo-legenda">Despesas</div>
+            <div class="resumo-valor">@totalDespesas.ToString("C")</div>
+            <div class="resumo-descricao">Total de saídas registradas</div>
+        </div>
+
+        <div class="resumo-card card-contas">
+            <div class="resumo-icone">▣</div>
+            <div class="resumo-legenda">Contas cadastradas</div>
+            <div class="resumo-valor">@totalContas</div>
+            <div class="resumo-descricao">
+                @totalCategorias categoria(s) cadastrada(s)
+            </div>
+        </div>
+
+    </div>
+
+    <div class="painel-listagem">
+
+        <div class="listagem-cabecalho">
+            <div>
+                <h2>Movimentações recentes</h2>
+                <p>Confira os últimos lançamentos realizados.</p>
+            </div>
+
+            <a asp-controller="Financeiro"
+               asp-action="ListarMovimentacoes"
+               class="link-ver-todas">
+                Ver todas
+            </a>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table tabela-painel align-middle">
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Tipo</th>
+                            <th>Data</th>
+                            <th>Valor</th>
+                            <th>Detalhes</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var movimentacao in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@movimentacao.Descricao</strong>
+                                </td>
+
+                                <td>
+                                    @if (movimentacao.Tipo == "Receita")
+                                    {
+                                        <span class="etiqueta-receita">
+                                            Receita
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="etiqueta-despesa">
+                                            Despesa
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @movimentacao.Data.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    <strong class="@(movimentacao.Tipo == "Receita" ? "texto-receita" : "texto-despesa")">
+                                        @movimentacao.Valor.ToString("C")
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <a asp-controller="Financeiro"
+                                       asp-action="DetalhesMovimentacao"
+                                       asp-route-id="@movimentacao.Id"
+                                       class="botao-detalhes-painel">
+                                        Consultar
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="painel-vazio">
+                <h3>Nenhuma movimentação registrada</h3>
+                <p>Quando você cadastrar receitas e despesas, elas aparecerão aqui.</p>
+
+                <a asp-controller="Financeiro"
+                   asp-action="CriarMovimentacao"
+                   class="botao-nova-movimentacao">
+                    Cadastrar movimentação
+                </a>
+            </div>
+        }
+
+    </div>
+
+    <div class="atalhos-painel">
+
+        <a asp-controller="Financeiro"
+           asp-action="ListarContas"
+           class="atalho-card">
+            <strong>Minhas contas</strong>
+            <span>Consultar contas e saldos</span>
+        </a>
+
+        <a asp-controller="Financeiro"
+           asp-action="ListarCategorias"
+           class="atalho-card">
+            <strong>Minhas categorias</strong>
+            <span>Organizar receitas e despesas</span>
+        </a>
+
+        <a asp-controller="Financeiro"
+           asp-action="ListarMovimentacoes"
+           class="atalho-card">
+            <strong>Movimentações</strong>
+            <span>Consultar todos os lançamentos</span>
+        </a>
+
+    </div>
+
+</div>
